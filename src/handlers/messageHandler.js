@@ -114,7 +114,7 @@ export const handleMessage = async (sock, msg) => {
     const sender = (msg.key.participant || jid || "").split("@")[0];
     console.log(`[handler] Mensagem de ${sender}: "${text}"`);
 
-    const { reply, alertOwner, handoff } = await getReplyFromBot(text, jid);
+    const { reply, alertOwner, handoff } = await getReplyFromBot(sender, text);
     console.log(`[handler] Resposta gerada: "${reply}" | alertar dono: ${alertOwner}`);
 
     await sendWithTyping(sock, jid, reply, { quoted: msg });
