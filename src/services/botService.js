@@ -1,7 +1,3 @@
-import Groq from "groq-sdk";
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-
 const MAX_HISTORY = 10;
 const chatHistories = new Map();
 
@@ -21,28 +17,6 @@ const MODELS = [
   'llama-3.3-70b-versatile',
   'llama-3.1-8b-instant'
 ];
-
-async function callGroqWithFallback(messages) {
-  for (const model of MODELS) {
-    try {
-      const response = await groq.chat.completions.create({
-        model,
-        messages,
-        max_tokens: 500,
-        temperature: 0.7,
-      });
-      console.log(`[botService] Modelo usado: ${model}`);
-      return response.choices[0].message.content;
-    } catch (err) {
-      console.warn(`[botService] Modelo ${model} falhou: ${err.message}`);
-      if (err.status === 400 || err.status === 404) {
-        continue;
-      }
-      throw err;
-    }
-  }
-  throw new Error('Todos os modelos falharam');
-}
 
 const SYSTEM_PROMPT = `Você é o assistente virtual de atendimento do Kal Silva — artista plástico, instrutor e produtor de serviços digitais (Ateliê Kal Silva em Porto de Sauípe, Entre Rios - BA, e serviços digitais via Dikalldigital).
 
@@ -271,7 +245,9 @@ export const getReplyFromBot = async (text, jid) => {
       ...history,
     ];
 
-    const reply = await callGroqWithFallback(messages);
+    const fallbackReply = "Desculpe, estou com dificuldade técnica. O Kal responde em breve! 😅";
+
+    const reply = fallbackReply;
 
     addToHistory(jid, "assistant", reply);
 
@@ -289,7 +265,7 @@ export const getReplyFromBot = async (text, jid) => {
 
     return { reply, alertOwner, handoff };
   } catch (err) {
-    console.error("[botService] Erro Groq:", err.message, err);
+    console.error("[botService] Erro técnico:", err.message, err);
     return fallback;
   }
 };
