@@ -1,0 +1,30 @@
+{
+  "name": "chatbot-artes-kal-silva",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Chatbot WhatsApp para Galeria de Artes Kal Silva",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "pm2:start": "pm2 start src/index.js --name chatbot-artes",
+    "pm2:stop": "pm2 stop chatbot-artes",
+    "pm2:restart": "pm2 restart chatbot-artes",
+    "pm2:logs": "pm2 logs chatbot-artes",
+    "pm2:delete": "pm2 delete chatbot-artes"
+  },
+  "keywords": ["whatsapp", "chatbot", "baileys", "galeria-artes"],
+  "author": "Kal Silva",
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc13",
+    "pino": "^9.0.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
