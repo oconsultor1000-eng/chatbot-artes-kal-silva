@@ -38,20 +38,25 @@ https://biodeartesdkalsilva.netlify.app
 • https://kal-art-hub.lovable.app/
 • https://parceirobolten.netlify.app/
 
-Digite *0* para voltar ao menu principal.`;
+Digite *menu* para voltar ao menu principal.`;
 
 export function getReplyFromBot(sender, messageText) {
   const normalizedText = messageText.toLowerCase().trim();
   const currentState = userStates.get(sender) || "MENU_PRINCIPAL";
 
-  if (["oi", "olá", "ola", "menu"].includes(normalizedText)) {
+  if (["oi", "oii", "olá", "ola", "menu", "bom dia", "boa tarde", "boa noite", "iniciar", "start", "ajuda", "voltar"].includes(normalizedText)) {
     userStates.set(sender, "MENU_PRINCIPAL");
     return MENU_PRINCIPAL;
   }
 
   if (normalizedText === "0") {
-    userStates.set(sender, "MENU_PRINCIPAL");
-    return MENU_PRINCIPAL;
+    return `💬 *Atendimento Pessoal*
+
+Para falar diretamente com o Kal sobre assuntos pessoais ou outros temas:
+
+📱 WhatsApp: wa.me/5586981368849
+
+Estou à disposição! 😊`;
   }
 
   if (normalizedText === "9") {
