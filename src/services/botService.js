@@ -66,7 +66,7 @@ export function getReplyFromBot(sender, messageText) {
 Acesse a galeria completa:
 https://sites.google.com/view/artesgalerycicau/início
 
-Para encomendar umaobra ou tirar dúvidas, fale diretamente com o artista:
+Para encomendar uma obra ou tirar dúvidas, fale diretamente com o artista:
 wa.me/${ATENDIMENTO.artes}
 
 Digite *0* para voltar ao menu.`;
